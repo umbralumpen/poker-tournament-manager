@@ -57,7 +57,10 @@ import axios from 'axios';
 import Swal from 'sweetalert2';
 
 const token = localStorage.getItem('token');
-const url = "http://localhost:5000"
+const url = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5000'
+
 
 export default {
 	name: 'newTournament',
@@ -133,7 +136,9 @@ export default {
 			var instances = M.Timepicker.init(elems, timeOptions);
 
 		});
-		const url = "http://localhost:5000";
+		const url = process.env.NODE_ENV === 'production'
+			? ''
+			: 'http://localhost:5000';
 
 		if(token !== null) {
 

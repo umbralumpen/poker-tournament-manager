@@ -52,7 +52,10 @@
 import { log } from 'util'
 
 const axios = require('axios')
-const url = "http://localhost:5000"
+const url = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5000'
+
 
 export default {
   name: 'Navbar',

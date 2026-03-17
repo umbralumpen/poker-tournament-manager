@@ -57,7 +57,9 @@
 <script>
 import axios from 'axios';
 import Swal from 'sweetalert2';
-const url = "http://localhost:5000/tournaments";
+const BASE_URL = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5000';
 
 export default {
     name: 'TournamentsList',
@@ -72,12 +74,12 @@ export default {
     },
     methods:{
         getNextTournaments() {
-            axios.get(url).then((response)=>{
+            axios.get(BASE_URL + '/tournaments').then((response)=>{
                 this.nextTournaments = response.data.res
             })
         },
         getFinishedTournaments() {
-            axios.get(url + "/finished").then((response)=>{
+            axios.get(BASE_URL + '/tournaments' + "/finished").then((response)=>{
                 this.finishedTournaments = response.data.res
             })
         }

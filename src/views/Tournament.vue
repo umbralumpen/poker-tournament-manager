@@ -44,7 +44,9 @@ import axios from 'axios'
 import Swal from 'sweetalert2'
 import constants from '../utils/constants'
 
-const serverUrl = "http://localhost:5000/tournament"
+const BASE_URL = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5000';
 
 export default {
   name: 'Tournament',
@@ -78,7 +80,7 @@ export default {
     async getTournamentDetails() {
       try {
 
-        const response = await axios.get(`${serverUrl}/${this.tournamentId}`)
+        const response = await axios.get(`${BASE_URL}/tournament/${this.tournamentId}`)
 
         const tournament = response.data.res
 
@@ -110,7 +112,7 @@ export default {
     // регистрация игрока
     async tournamentRegister() {
       try {
-        await axios.put(serverUrl, {
+        await axios.put(BASE_URL + '/tournament', {
           [constants.USERS_NICK_NAME]: this.nickName,
           [constants.TOURNAMENT_ID]: String(this.tournamentId) // обязательно строкой, если validateString проверяет
         });
@@ -134,7 +136,7 @@ export default {
     async tournamentUnregister() {
       try {
 
-        await axios.put(`${serverUrl}/${this.tournamentId}/${this.nickName}`, {
+        await axios.put(`${BASE_URL}/tournament/${this.tournamentId}/${this.nickName}`, {
           tournamentId: this.tournamentId
         })
 
@@ -171,7 +173,7 @@ export default {
 
       try {
 
-        await axios.patch(`${serverUrl}/${this.tournamentId}/${nickName}`, {
+        await axios.patch(`${BASE_URL}/tournament/${this.tournamentId}/${nickName}`, {
           rank: rank
         })
 
@@ -196,13 +198,12 @@ export default {
 
     // получаем текущего пользователя
     const token = localStorage.getItem('token')
-    const fetchUserUrl = "http://localhost:5000/user"
 
     if (token) {
 
       try {
 
-        const response = await axios.get(fetchUserUrl, {
+        const response = await axios.get(BASE_URL + '/user', {
           headers: {
             Authorization: 'Bearer ' + token
           }

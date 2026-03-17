@@ -16,7 +16,7 @@ const tournamentRouter = require('./routers/tournamentRouter');
 const userRouter = require('./routers/userRouter');
 
 // Paths for Express config
-const publicDirectoryPath = path.join(__dirname, '../public')
+const publicDirectoryPath = path.join(__dirname, '../dist')
 
 app.use(cors());
 
@@ -31,6 +31,9 @@ app.use(tournamentRouter);
 // Setup static directory to serve
 app.use(express.static(publicDirectoryPath))
 
+app.get('*', (req, res) => {
+   res.sendFile(path.join(__dirname, '../dist/index.html'))
+});
 
 
 app.listen(port, () => {

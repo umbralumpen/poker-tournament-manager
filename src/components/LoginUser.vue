@@ -25,6 +25,11 @@
 import Swal from 'sweetalert2';
 import axios from 'axios';
 
+const url = process.env.NODE_ENV === 'production'
+  ? ''
+  : 'http://localhost:5000'
+
+
 export default {
   name: 'LoginUser',
   props: {
@@ -38,7 +43,7 @@ export default {
   },
   methods : {
     login(){
-      axios.post('http://localhost:5000/users/login',{
+      axios.post(url + '/users/login',{
           email : this.email,
           password : this.password
       }).then((response) => {
@@ -48,7 +53,7 @@ export default {
 
         Swal.fire({
           title: 'Succes',
-          text: 'Vous etes maintenant connecté',
+          text: 'Вы успешно авторизовались',
           icon: 'success',
           confirmButtonText: 'OK'
         })
