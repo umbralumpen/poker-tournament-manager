@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const constants = require('./constants');
 const crypto = require("crypto");
 const encryptDecrypt = {};
@@ -8,6 +10,10 @@ const encryptDecrypt = {};
  */
 encryptDecrypt.encrypt = (dataToBeEncrypted) => {
    const iv = Buffer.alloc(16, process.env[constants.ENCRYPTION_KEY_KEY]);
+   if (!process.env[constants.ENCRYPTION_KEY_KEY]) {
+   throw new Error("ENCRYPTED_KEY is not defined in environment variables");
+   }
+
    const cipher = crypto.createCipheriv(constants.ENCRYPT_ALGO, process.env[constants.ENCRYPTION_KEY_KEY], iv);
    let encryptedData = cipher.update(dataToBeEncrypted, "utf8", constants.ENCRYPT_ENCODING);
    encryptedData += cipher.final(constants.ENCRYPT_ENCODING);
