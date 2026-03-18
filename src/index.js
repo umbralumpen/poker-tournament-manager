@@ -15,7 +15,9 @@ const tournamentRouter = require('./routers/tournamentRouter');
 const userRouter = require('./routers/userRouter');
 
 // Paths for Express config
-const publicDirectoryPath = path.join(__dirname, '../dist')
+const publicDirectoryPath = path.resolve(__dirname, '../dist')
+console.log("STATIC PATH:", publicDirectoryPath);
+
 
 app.use(cors());
 
@@ -35,13 +37,6 @@ app.use('/api', tournamentRouter);
 
 
 app.get('*', (req, res) => {
-
-   // если это API — не трогаем
-   if (req.path.startsWith('/tournament') || req.path.startsWith('/tournaments') || req.path.startsWith('/user')) {
-      return res.status(404).json({ error: 'API route not found' });
-   }
-
-   // иначе — это фронт
    res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
