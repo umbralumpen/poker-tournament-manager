@@ -74,12 +74,12 @@ export default {
     },
     methods:{
         getNextTournaments() {
-            axios.get(BASE_URL + '/tournaments').then((response)=>{
+            axios.get(BASE_URL + '/api/tournaments').then((response)=>{
                 this.nextTournaments = response.data.res
             })
         },
         getFinishedTournaments() {
-            axios.get(BASE_URL + '/tournaments' + "/finished").then((response)=>{
+            axios.get(BASE_URL + '/api/tournaments' + "/finished").then((response)=>{
                 this.finishedTournaments = response.data.res
             })
         }

@@ -70,7 +70,7 @@ export default {
       if(localStorage.getItem('token') !== null) {
         const token = localStorage.getItem('token');
                 
-        axios.get(url + '/user', {
+        axios.get(url + '/api/user', {
           headers : {
             'Authorization' : 'Bearer ' + token
           }

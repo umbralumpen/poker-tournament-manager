@@ -43,7 +43,7 @@ export default {
   },
   methods : {
     login(){
-      axios.post(url + '/users/login',{
+      axios.post(url + '/api/users/login',{
           email : this.email,
           password : this.password
       }).then((response) => {

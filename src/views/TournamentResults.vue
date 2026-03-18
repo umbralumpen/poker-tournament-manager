@@ -69,7 +69,7 @@ methods:{
 
 async getResults(){
 
-const response = await axios.get(BASE_URL + '/tournament/' + this.tournamentId)
+const response = await axios.get(BASE_URL + '/api/tournament/' + this.tournamentId)
 
 const tournament = response.data.res
 

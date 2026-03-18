@@ -89,7 +89,7 @@ export default {
 	},
 	methods:{
 		createTournament(){
-			axios.post(url + '/tournament',{
+			axios.post(url + '/api/tournament',{
 				creator : this.creator,
 				localization : this.localization,
 				dateTime : this.dateTime,
@@ -142,7 +142,7 @@ export default {
 
 		if(token !== null) {
 
-			axios.get(url + '/user', {
+			axios.get(url + '/api/user', {
 				headers : {
 					'Authorization' : 'Bearer ' + token
 				}

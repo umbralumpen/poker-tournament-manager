@@ -76,7 +76,7 @@ export default {
       
       await this.checkPasswords();
       
-      axios.post(url + '/users',{
+      axios.post(url + '/api/users',{
         firstName : this.firstName,
         nickName : this.nickName,
         email : this.email,

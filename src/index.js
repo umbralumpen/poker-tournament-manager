@@ -28,8 +28,9 @@ app.use(express.json());
 // Setup static directory to serve
 app.use(express.static(publicDirectoryPath))
 
-app.use(userRouter);
-app.use(tournamentRouter);
+app.use('/api', userRouter);
+app.use('/api', tournamentRouter);
+
 
 
 

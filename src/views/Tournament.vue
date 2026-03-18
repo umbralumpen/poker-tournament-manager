@@ -80,7 +80,7 @@ export default {
     async getTournamentDetails() {
       try {
 
-        const response = await axios.get(`${BASE_URL}/tournament/${this.tournamentId}`)
+        const response = await axios.get(`${BASE_URL}/api/tournament/${this.tournamentId}`)
 
         const tournament = response.data.res
 
@@ -112,7 +112,7 @@ export default {
     // регистрация игрока
     async tournamentRegister() {
       try {
-        await axios.put(BASE_URL + '/tournament', {
+        await axios.put(BASE_URL + '/api/tournament', {
           [constants.USERS_NICK_NAME]: this.nickName,
           [constants.TOURNAMENT_ID]: String(this.tournamentId) // обязательно строкой, если validateString проверяет
         });
@@ -136,7 +136,7 @@ export default {
     async tournamentUnregister() {
       try {
 
-        await axios.put(`${BASE_URL}/tournament/${this.tournamentId}/${this.nickName}`, {
+        await axios.put(`${BASE_URL}/api/tournament/${this.tournamentId}/${this.nickName}`, {
           tournamentId: this.tournamentId
         })
 
@@ -173,7 +173,7 @@ export default {
 
       try {
 
-        await axios.patch(`${BASE_URL}/tournament/${this.tournamentId}/${nickName}`, {
+        await axios.patch(`${BASE_URL}/api/tournament/${this.tournamentId}/${nickName}`, {
           rank: rank
         })
 
@@ -203,7 +203,7 @@ export default {
 
       try {
 
-        const response = await axios.get(BASE_URL + '/user', {
+        const response = await axios.get(BASE_URL + '/api/user', {
           headers: {
             Authorization: 'Bearer ' + token
           }
