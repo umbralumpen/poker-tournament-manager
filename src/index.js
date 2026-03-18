@@ -24,15 +24,26 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 
 app.use(express.json());
-app.use(userRouter);
-app.use(tournamentRouter);
 
 // Setup static directory to serve
 app.use(express.static(publicDirectoryPath))
 
+app.use(userRouter);
+app.use(tournamentRouter);
+
+
+
 app.get('*', (req, res) => {
-   res.sendFile(path.join(__dirname, '../dist/index.html'))
+
+   // если это API — не трогаем
+   if (req.path.startsWith('/tournament') || req.path.startsWith('/tournaments') || req.path.startsWith('/user')) {
+      return res.status(404).json({ error: 'API route not found' });
+   }
+
+   // иначе — это фронт
+   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
+
 
 
 app.listen(port, () => {
